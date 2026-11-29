@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>耳機只是傳令官｜Anker Liberty 5 Pro Max 通話錄音的五個邊界</title>
+<style>
+  :root{
+    --bg:#080b10; --panel:#0f161f; --panel2:#141d28; --line:#1f2b39;
+    --tx:#e8eef6; --tx2:#9db0c6; --tx3:#6c8098;
+    --acc:#4c8dff; --acc2:#2fd4c6; --warn:#ffb454; --bad:#ff6b6b;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--tx);
+    font-family:-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;
+    font-size:17px; line-height:1.75; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:860px;margin:0 auto;padding:0 22px 120px}
+  a{color:var(--acc);text-decoration:none;border-bottom:1px solid rgba(76,141,255,.3)}
+  /* top bar */
+  .bar{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);
+    background:rgba(8,11,16,.82);border-bottom:1px solid var(--line)}
+  .bar .in{max-width:860px;margin:0 auto;padding:12px 22px;display:flex;align-items:center;gap:14px}
+  .brand{font-size:13px;letter-spacing:.14em;color:var(--tx3);text-transform:uppercase;white-space:nowrap}
+  .bar nav{margin-left:auto;display:flex;gap:16px;font-size:13px;color:var(--tx2)}
+  .bar nav a{border:0;color:var(--tx2)}
+  .bar nav a:hover{color:var(--tx)}
+  #lang{background:var(--panel2);color:var(--tx);border:1px solid var(--line);
+    border-radius:999px;padding:6px 14px;font-size:13px;cursor:pointer;font-family:inherit}
+  #lang:hover{border-color:var(--acc)}
+  /* hero */
+  header{padding:84px 0 56px;border-bottom:1px solid var(--line)}
+  .kicker{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;letter-spacing:.1em;
+    color:var(--acc2);border:1px solid rgba(47,212,198,.3);border-radius:999px;padding:5px 12px;margin-bottom:26px}
+  h1{font-size:clamp(32px,5.4vw,46px);line-height:1.25;margin:0 0 20px;letter-spacing:-.01em;font-weight:800}
+  h1 em{font-style:normal;color:var(--acc)}
+  .lede{font-size:18.5px;color:var(--tx2);max-width:44em;margin:0 0 26px}
+  .meta{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;color:var(--tx3)}
+  .meta b{color:var(--tx2);font-weight:600}
+  /* sections */
+  section{padding:56px 0 8px;border-bottom:1px solid var(--line)}
+  section:last-of-type{border-bottom:0}
+  .num{font-size:12px;letter-spacing:.18em;color:var(--acc);display:block;margin-bottom:10px}
+  h2{font-size:26px;line-height:1.35;margin:0 0 8px;font-weight:750;letter-spacing:-.005em}
+  .sub{color:var(--tx3);font-size:14.5px;margin:0 0 26px}
+  h3{font-size:18px;margin:34px 0 10px;font-weight:700}
+  p{margin:0 0 16px;color:#d5e0ec}
+  strong{color:#fff}
+  .quote{border-left:3px solid var(--acc);padding:4px 0 4px 20px;margin:26px 0;
+    font-size:19px;line-height:1.7;color:#fff}
+  .quote small{display:block;font-size:13px;color:var(--tx3);margin-top:8px;letter-spacing:.04em}
+  /* table */
+  .tw{overflow-x:auto;margin:26px 0;border:1px solid var(--line);border-radius:14px}
+  table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:640px}
+  th{background:var(--panel2);text-align:left;padding:13px 15px;font-weight:650;color:var(--tx2);
+    font-size:12.5px;letter-spacing:.06em;white-space:nowrap;border-bottom:1px solid var(--line)}
+  td{padding:15px;border-bottom:1px solid var(--line);vertical-align:top;color:#cfdae7;line-height:1.65}
+  tr:last-child td{border-bottom:0}
+  td:first-child{color:#fff;font-weight:600;width:34%}
+  .no{color:var(--bad);font-weight:700;white-space:nowrap}
+  .yes{color:var(--acc2);font-weight:700;white-space:nowrap}
+  /* mechanism stack */
+  .stack{margin:30px 0;display:grid;gap:10px}
+  .layer{display:grid;grid-template-columns:74px 1fr;gap:16px;align-items:start;
+    background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+  .layer .tag{font-size:11.5px;letter-spacing:.06em;color:var(--acc);border:1px solid rgba(76,141,255,.35);
+    border-radius:7px;padding:4px 6px;text-align:center;white-space:nowrap;margin-top:2px}
+  .layer h4{margin:0 0 6px;font-size:16.5px;font-weight:700}
+  .layer p{margin:0;font-size:14.5px;color:var(--tx2);line-height:1.65}
+  .arrowdown{text-align:center;color:var(--tx3);font-size:13px;line-height:1;margin:-4px 0}
+  /* timeline */
+  .tl{margin:28px 0;border-left:2px solid var(--line);padding-left:26px;position:relative}
+  .tl .ev{position:relative;margin-bottom:22px}
+  .tl .ev::before{content:"";position:absolute;left:-33px;top:8px;width:9px;height:9px;border-radius:50%;
+    background:var(--bg);border:2px solid var(--acc)}
+  .tl .ev.bad::before{border-color:var(--bad)}
+  .tl .t{font-size:12.5px;color:var(--tx3);letter-spacing:.06em}
+  .tl .d{font-size:15.5px;color:#dbe6f2;margin-top:3px}
+  /* checklist */
+  .ck{list-style:none;padding:0;margin:22px 0;display:grid;gap:10px}
+  .ck li{display:grid;grid-template-columns:24px 1fr;gap:12px;background:var(--panel);
+    border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:15.5px;color:#d9e4f0}
+  .ck .n{color:var(--acc);font-weight:800;font-variant-numeric:tabular-nums}
+  .ck.fail .n{color:var(--warn)}
+  /* feedback cards */
+  .fb{display:grid;gap:12px;margin:26px 0}
+  .fb .item{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);
+    border-radius:14px;padding:18px 20px}
+  .fb .item .h{font-size:15.5px;font-weight:700;margin-bottom:6px;display:flex;gap:10px;align-items:baseline}
+  .fb .item .h span{font-size:11.5px;color:var(--acc2);letter-spacing:.08em;font-weight:600}
+  .fb .item p{margin:0;font-size:14.5px;color:var(--tx2)}
+  /* note */
+  .note{background:rgba(255,180,84,.06);border:1px solid rgba(255,180,84,.28);border-radius:12px;
+    padding:16px 18px;font-size:14.5px;color:#e7d9c4;margin:24px 0}
+  .note b{color:var(--warn)}
+  .src{font-size:13px;color:var(--tx3);line-height:1.9}
+  .src a{color:var(--tx2)}
+  footer{padding:44px 0 0;font-size:12.5px;color:var(--tx3);line-height:1.9}
+  @media (max-width:640px){
+    body{font-size:16px}
+    header{padding:56px 0 40px}
+    .bar nav{display:none}
+    .layer{grid-template-columns:1fr;gap:10px}
+    .layer .tag{width:fit-content}
+    section{padding:44px 0 6px}
+  }
+</style>
+</head>
+<body>
+
+<div class="bar"><div class="in">
+  <span class="brand">實測報告 · D1204</span>
+  <nav>
+    <a href="#s1">五個情境</a><a href="#s2">機制</a><a href="#s3">SOP</a><a href="#s4">反饋</a>
+  </nav>
+  <button id="lang" onclick="toggleLang()">簡體</button>
+</div></div>
+
+<div class="wrap">
+
+<header>
+  <span class="kicker" id="kick"></span>
+  <h1 id="h1"></h1>
+  <p class="lede" id="lede"></p>
+  <div class="meta" id="meta"></div>
+</header>
+
+<section id="s1">
+  <span class="num" id="n1"></span>
+  <h2 id="h2a"></h2>
+  <p class="sub" id="sub1"></p>
+  <div class="tw"><table id="tbl"></table></div>
+  <div class="quote" id="q1"></div>
+  <p id="p1"></p>
+  <p id="p2"></p>
+</section>
+
+<section id="s2">
+  <span class="num" id="n2"></span>
+  <h2 id="h2b"></h2>
+  <p class="sub" id="sub2"></p>
+  <div class="stack" id="stack"></div>
+  <h3 id="h3a"></h3>
+  <p id="p3"></p>
+  <div class="tl" id="tl"></div>
+  <h3 id="h3b"></h3>
+  <p id="p4"></p>
+  <p id="p5"></p>
+  <div class="note" id="note1"></div>
+</section>
+
+<section id="s3">
+  <span class="num" id="n3"></span>
+  <h2 id="h2c"></h2>
+  <p class="sub" id="sub3"></p>
+  <h3 id="h3c"></h3>
+  <ul class="ck" id="ck1"></ul>
+  <h3 id="h3d"></h3>
+  <p id="p6"></p>
+  <ul class="ck fail" id="ck2"></ul>
+  <h3 id="h3e"></h3>
+  <p id="p7"></p>
+  <div class="note" id="note2"></div>
+</section>
+
+<section id="s4">
+  <span class="num" id="n4"></span>
+  <h2 id="h2d"></h2>
+  <p class="sub" id="sub4"></p>
+  <div class="fb" id="fb"></div>
+  <h3 id="h3f"></h3>
+  <p id="p8"></p>
+  <div class="src" id="src"></div>
+</section>
+
+<footer id="foot"></footer>
+</div>
+
+<script>
+/* ---------- content: [繁體, 简体] ---------- */
+const C = {
+  kick:["用戶實測 · 非官方結論","用户实测 · 非官方结论"],
+  h1:["耳機只是<em>傳令官</em>，錄音在飛書 App 裡","耳机只是<em>传令官</em>，录音在飞书 App 里"],
+  lede:["五種「錄不到」的場景，其實是同一個機制的五種表現。耳機不錄音，它只做兩件事：把「雙擊」這個動作送出去，把聲音送進來。真正按下錄音鍵的，是手機上的飛書 App。",
+        "五种「录不到」的场景，其实是同一个机制的五种表现。耳机不录音，它只做两件事：把「双击」这个动作送出去，把声音送进来。真正按下录音键的，是手机上的飞书 App。"],
+  meta:[["產品","Anker Liberty 5 Pro Max（飛書版 · 型號 D1204）"],["測試裝置","iPhone ＋ Mac（多設備同時連線）"],["系統","飛書 App ＋ 充電盒固件"],["日期","2026-11-29"]],
+  metaS:[["产品","Anker Liberty 5 Pro Max（飞书版 · 型号 D1204）"],["测试设备","iPhone ＋ Mac（多设备同时连线）"],["系统","飞书 App ＋ 充电盒固件"],["日期","2026-11-29"]],
+
+  n1:["01 / SCENARIOS","01 / SCENARIOS"],
+  h2a:["五個情境，一句結論","五个场景，一句结论"],
+  sub1:["以「電話來之前／之後」為分界，結果只有兩種：就位就能錄，沒就位就錄不到。","以「电话来之前／之后」为分界，结果只有两种：就位就能录，没就位就录不到。"],
+  th:["情境（實測原話）","結果","為什麼","可行做法"],
+  thS:["场景（实测原话）","结果","为什么","可行做法"],
+  rows:[
+    ["多設備連接（iPhone＋Mac）時，接起電話無法錄音。","無法錄音",
+     "來電時耳機會在兩台裝置間自動切換音訊路由，而飛書的綁定只認其中一台。","通話前先確認飛書「智慧裝置」顯示已連接；Mac 在旁就先關掉 Mac 的藍牙。"],
+    ["先登記多設備連接，來電話了才開蓋，耳機會連回 Mac。","無法錄音",
+     "開蓋是「喚醒」，耳機會去找它認為最活躍的那台（常常是 Mac），不是你要錄音的那台。","通話前就開蓋讓耳機就位；或先在 iPhone 播一秒音訊，把路由搶回來。"],
+    ["電話來之後才開蓋連接飛書，也無法錄音。","無法錄音",
+     "綁定與連線需要時間，通話中雙擊時，App 手上還沒有這副耳機。","接起後先別急著雙擊，等 3–5 秒，回飛書看智慧裝置是否顯示已連接。"],
+    ["單耳可以錄音，前提是電話來之前戴上。","可錄音",
+     "單耳不是限制；真正的變數是「通話前就已就位」。","單耳是可行方案，但必須在通話前戴好。"],
+    ["電話來了之後才戴上，都無法觸發錄音。","無法錄音",
+     "戴上不會重新協商錄音通道，App 沒收到「可錄音」的裝置狀態。","先接起、戴好、等路由穩定再雙擊；仍失敗就改用手機端錄音（品質較差但能救）。"]
+  ],
+  rowsS:[
+    ["多设备连接（iPhone＋Mac）时，接起电话无法录音。","无法录音",
+     "来电时耳机会在两台设备间自动切换音频路由，而飞书的绑定只认其中一台。","通话前先确认飞书「智慧设备」显示已连接；Mac 在旁就先关掉 Mac 的蓝牙。"],
+    ["先登记多设备连接，来电话了才开盖，耳机会连回 Mac。","无法录音",
+     "开盖是「唤醒」，耳机会去找它认为最活跃的那台（常常是 Mac），不是你要录音的那台。","通话前就开盖让耳机就位；或先在 iPhone 播一秒音频，把路由抢回来。"],
+    ["电话来之后才开盖连接飞书，也无法录音。","无法录音",
+     "绑定与连接需要时间，通话中双击时，App 手上还没有这副耳机。","接起后先别急着双击，等 3–5 秒，回飞书看智慧设备是否显示已连接。"],
+    ["单耳可以录音，前提是电话来之前戴上。","可录音",
+     "单耳不是限制；真正的变量是「通话前就已就位」。","单耳是可行方案，但必须在通话前戴好。"],
+    ["电话来了之后才戴上，都无法触发录音。","无法录音",
+     "戴上不会重新协商录音通道，App 没收到「可录音」的设备状态。","先接起、戴好、等路由稳定再双击；仍失败就改用手機端录音（质量较差但能救）。"]
+  ],
+  q1:["「耳機本身只是傳令官，可以傳動作指令＋聲音進出，錄音的工作仍是手機飛書 App；連接與否的判定，在飛書裡智慧裝置的設定列表。」","「耳机本身只是传令官，可以传动作指令＋声音进出，录音的工作仍是手机飞书 App；连接与否的判定，在飞书里智慧设备的设置列表。」"],
+  p1:["這句話把五個場景串成一條線：<strong>耳機負責「傳」，App 負責「錄」</strong>。任何一環沒接上，雙擊都只是一個沒人接收的訊號。","这句话把五个场景串成一条线：<strong>耳机负责「传」，App 负责「录」</strong>。任何一环没接上，双击都只是一个没人接收的信号。"],
+  p2:["所以問題不是「耳機壞了」，而是<strong>使用邊界沒有被寫清楚</strong>：什麼時候一定能錄、什麼時候一定錄不到、錄不到的時候該做什麼。這篇就是把這張邊界表補上。","所以问题不是「耳机坏了」，而是<strong>使用边界没有被写清楚</strong>：什么时候一定能录、什么时候一定录不到、录不到的时候该做什么。这篇就是把这张边界表补上。"],
+
+  n2:["02 / MECHANISM","02 / MECHANISM"],
+  h2b:["為什麼一定是這樣：四層鏈路","为什么一定是这样：四层链路"],
+  sub2:["從「手指雙擊」到「檔案出現在飛書」，指令要過四道門。任何一道門關著，錄音就不會發生。","从「手指双击」到「文件出现在飞书」，指令要过四道门。任何一道门关着，录音就不会发生。"],
+  layers:[
+    ["動作層","雙擊耳機外側","把「開始錄音」這個意圖變成一個藍牙指令送出去。這一步跟錄音本身無關，它只是一句話。"],
+    ["路由層","聲音走哪條線","多設備最多同時連 2 台，官方說明：收到來電或播放媒體時，耳機會在兩台裝置間自動切換。你按下雙擊的瞬間，耳機可能正在服務另一台。"],
+    ["綁定層","飛書認不認這副耳機","同一時間，耳機只能與一台裝置的飛書帳號保持綁定。判定點就是飛書 App 內「智慧裝置」列表——它顯示已連接，才算數。"],
+    ["執行層","App 真的在錄","錄音、即時轉寫、AI 紀要都在手機飛書 App 完成。耳機此時只是麥克風與喇叭。"],
+  ],
+  layersS:[
+    ["动作层","双击耳机外侧","把「开始录音」这个意图变成一个蓝牙指令送出去。这一步跟录音本身无关，它只是一句话。"],
+    ["路由层","声音走哪条线","多设备最多同时连 2 台，官方说明：收到来电或播放媒体时，耳机会在两台设备间自动切换。你按下双击的瞬间，耳机可能正在服务另一台。"],
+    ["绑定层","飞书认不认这副耳机","同一时间，耳机只能与一台设备的飞书账号保持绑定。判定点就是飞书 App 内「智慧设备」列表——它显示已连接，才算数。"],
+    ["执行层","App 真的在录","录音、实时转写、AI 纪要都在手机飞书 App 完成。耳机此时只是麦克风与喇叭。"],
+  ],
+  h3a:["典型時序：多設備同時在線的一通電話","典型时序：多设备同时在线的一通电话"],
+  p3:["下面這個順序，就是「已經登記多設備、來電才開蓋」為什麼會連回 Mac 的原因（機制鏈路屬推論，現象為實測）。","下面这个顺序，就是「已经登记多设备、来电才开盖」为什么会连回 Mac 的原因（机制链路属推论，现象为实测）。"],
+  tl:[
+    ["T+0s","iPhone 收到來電，系統把手機設為主要音訊來源。",0],
+    ["T+1s","耳機在兩台已配對裝置間切換，Mac 仍握著藍牙連線（它是最後一個活躍的媒體來源）。",1],
+    ["T+2s","你開蓋，耳機被喚醒並回到「上次／最活躍」的那台——Mac。",1],
+    ["T+4s","你接起電話、雙擊耳機；指令送到 Mac，Mac 上沒有飛書通話，也沒有這副耳機的錄音綁定。",1],
+    ["T+5s","錄音沒有開始。若飛書判定未連接，耳機會播報「請連接飛書」。",1],
+  ],
+  tlS:[
+    ["T+0s","iPhone 收到来电，系统把手机设为主要音频来源。",0],
+    ["T+1s","耳机在两台已配对设备间切换，Mac 仍握着蓝牙连接（它是最后一个活跃的媒体来源）。",1],
+    ["T+2s","你开盖，耳机被唤醒并回到「上次／最活跃」的那台——Mac。",1],
+    ["T+4s","你接起电话、双击耳机；指令送到 Mac，Mac 上没有飞书通话，也没有这副耳机的录音绑定。",1],
+    ["T+5s","录音没有开始。若飞书判定未连接，耳机会播报「请连接飞书」。",1],
+  ],
+  h3b:["反過來，為什麼「通話前就戴上」就能錄","反过来，为什么「通话前就戴上」就能录"],
+  p4:["因為通話還沒建立時，耳機的路由是穩定的、綁定是有效的、App 是待命的。你在通話前完成「就位」，這通電話從第一秒起，四道門就都是開的。","因为通话还没建立时，耳机的路由是稳定的、绑定是有效的、App 是待命的。你在通话前完成「就位」，这通电话从第一秒起，四道门就都是开的。"],
+  p5:["這也是為什麼單耳可以、但「來電後才戴」不行：<strong>差別不在戴幾隻，而在於誰先到</strong>。","这也是为什么单耳可以、但「来电后才戴」不行：<strong>差别不在戴几只，而在于谁先到</strong>。"],
+  note1:["<b>另一個容易混淆的場景：</b>充電盒的離線錄音錄的是「現場環境音」（面對面、講座、訪談），手機不在身邊也能錄，重連後自動上傳。它<strong>不會</strong>把電話那頭的聲音錄進來——所以通話中不能拿充電盒當備援。","<b>另一个容易混淆的场景：</b>充电盒的离线录音录的是「现场环境音」（面对面、讲座、访谈），手机不在身边也能录，重连后自动上传。它<strong>不会</strong>把电话那头的声音录进来——所以通话中不能拿充电盒当备援。"],
+
+  n3:["03 / PLAYBOOK","03 / PLAYBOOK"],
+  h2c:["可操作的做法：兩種時機，兩套動作","可操作的做法：两种时机，两套动作"],
+  sub3:["把「碰運氣」變成「照順序做」。下面是可以直接照抄的處置流程。","把「碰运气」变成「照顺序做」。下面是可以直接照抄的处置流程。"],
+  h3c:["A. 通話前 60 秒（成功率最高的做法）","A. 通话前 60 秒（成功率最高的做法）"],
+  ck1:[
+    "開蓋或戴上耳機，讓它在線（不要等電話響了才動作）。",
+    "打開飛書 → 智慧裝置，確認這副耳機顯示「已連接」。這一步是唯一可信的判定點。",
+    "Mac 在旁邊就先關掉 Mac 的藍牙，或把耳機從 Mac 端斷開，避免路由被搶。",
+    "通話中雙擊耳機外側，<strong>聽到「開始錄音」才算成功</strong>；沒聽到就是沒錄。",
+    "錄完再雙擊結束，或等通話結束自動停止。",
+  ],
+  h3d:["B. 電話已經來了（補救順序）","B. 电话已经来了（补救顺序）"],
+  p6:["補救的成功率明顯低於事前準備，但值得按順序試：","补救的成功率明显低于事前准备，但值得按顺序试："],
+  ck2:[
+    "先別急著雙擊。等 3–5 秒讓路由穩定，再回飛書看智慧裝置狀態。",
+    "狀態顯示未連接 → 最可靠的做法是結束通話、把耳機就位後回撥。",
+    "不能回撥 → 直接用手機端錄音（飛書內建錄音或系統錄音），接受品質差一點。",
+    "通話中才戴上耳機 → 先戴好、等語音穩定、再試雙擊一次；仍失敗就不要再重試，改用上一步。",
+  ],
+  h3e:["C. 一句話記住","C. 一句话记住"],
+  p7:["<strong>通話前就位，錄音就在；通話後才到，錄音就散。</strong>","<strong>通话前就位，录音就在；通话后才到，录音就散。</strong>"],
+  note2:["<b>與全球版的區別（避免買錯）：</b>soundcore 官網的 Liberty 5 Pro Max「AI Note-Taker」只錄面對面、室內音訊，官方明確寫「不錄線上會議、視訊通話、電話」。你手上這副能錄電話，是因為它走的是<strong>飛書版</strong>（與飛書深度整合）這條線。兩者是兩套生態。","<b>与全球版的区别（避免买错）：</b>soundcore 官网的 Liberty 5 Pro Max「AI Note-Taker」只录面对面、室内音频，官方明确写「不录在线会议、视频通话、电话」。你手上这副能录电话，是因为它走的是<strong>飞书版</strong>（与飞书深度整合）这条线。两者是两套生态。"],
+
+  n4:["04 / FEEDBACK","04 / FEEDBACK"],
+  h2d:["給安克的六條反饋（可直接當工單）","给安克的六条反馈（可直接当工单）"],
+  sub4:["不是「產品壞了」，是「邊界沒寫、路由沒提示」。以下六條按優先級排列。","不是「产品坏了」，是「边界没写、路由没提示」。以下六条按优先级排列。"],
+  fb:[
+    ["P0","文檔補上「多設備來電時的錄音路由規則」","目前說明只寫「未連接飛書會播報請連接飛書」，但沒說多設備時聲音會切到哪一台、什麼條件下錄音一定失敗。請補一張判定位表。"],
+    ["P0","來電時的主動提示","通話建立時，若偵測到已綁定飛書的裝置不是當前路由，主動在耳機或 App 提示「目前無法錄音」，而不是等使用者雙擊後靜默失敗。"],
+    ["P1","開蓋行為可設定","提供「固定優先連接手機」選項，避免開蓋即回連 Mac／最後活躍裝置。"],
+    ["P1","通話中戴上耳機應重新協商","目前只有「通話前就位」才成立。請讓通話中戴上耳機時重新協商錄音通道，或明確說明技術上不可行的原因。"],
+    ["P2","充電盒能否作為通話備援","請明確說明充電盒錄音不支援通話音訊的原因，並提供可行替代（例如通話結束後自動補錄摘要）。"],
+    ["P2","狀態可視化","在飛書智慧裝置列表加一個「可錄音／不可錄音」狀態指示，讓使用者在通話前一眼判斷。"],
+  ],
+  fbS:[
+    ["P0","文档补上「多设备来电时的录音路由规则」","目前说明只写「未连接飞书会播报请连接飞书」，但没说多设备时声音会切到哪一台、什么条件下录音一定失败。请补一张判定位表。"],
+    ["P0","来电时的主动提示","通话建立时，若侦测到已绑定飞书的设备不是当前路由，主动在耳机或 App 提示「目前无法录音」，而不是等用户双击后静默失败。"],
+    ["P1","开盖行为可设定","提供「固定优先连接手机」选项，避免开盖即回连 Mac／最后活跃设备。"],
+    ["P1","通话中戴上耳机应重新协商","目前只有「通话前就位」才成立。请让通话中戴上耳机时重新协商录音通道，或明确说明技术上不可行的原因。"],
+    ["P2","充电盒能否作为通话备援","请明确说明充电盒录音不支持通话音频的原因，并提供可行替代（例如通话结束后自动补录摘要）。"],
+    ["P2","状态可视化","在飞书智慧设备列表加一个「可录音／不可录音」状态指示，让用户在通话前一眼判断。"],
+  ],
+  h3f:["來源與說明","来源与说明"],
+  p8:["本文為使用者實測紀錄，非安克或飛書官方文件，也不代表任何合作或授權關係。官方功能以飛書說明中心與 soundcore 官網為準；文中「機制鏈路」屬依官方條款所做的推論（已標註），現象描述為實測結果。","本文为用户实测记录，非安克或飞书官方文件，也不代表任何合作或授权关系。官方功能以飞书说明中心与 soundcore 官网为准；文中「机制链路」属依官方条款所做的推论（已标注），现象描述为实测结果。"],
+  srcTitle:["參考來源","参考来源"],
+  sources:[
+    ["飛書說明中心｜安克 AI 會議耳機產品使用說明（2026-10-09）","https://www.feishu.cn/hc/zh-CN/articles/693568725551"],
+    ["soundcore 官網｜Liberty 5 Pro Max（D1204）產品頁","https://www.soundcore.com/products/d1204-liberty-5-pro-max-ai-recording-earbuds"]
+  ],
+  foot:["Anker Liberty 5 Pro Max 通話錄音邊界實測 · 2026-11-29 · 使用者自製內容，可自由轉載並註明出處。","Anker Liberty 5 Pro Max 通话录音边界实测 · 2026-11-29 · 用户自制内容，可自由转载并注明出处。"]
+};
+
+let L = 0; // 0 = 繁, 1 = 简
+const pick = v => Array.isArray(v) ? v[L] : v;
+
+function render(){
+  document.documentElement.lang = L ? "zh-Hans" : "zh-Hant";
+  document.getElementById("lang").textContent = L ? "繁體" : "簡體";
+  document.getElementById("kick").textContent = pick(C.kick);
+  document.getElementById("h1").innerHTML = pick(C.h1);
+  document.getElementById("lede").textContent = pick(C.lede);
+
+  const M = L ? C.metaS : C.meta;
+  document.getElementById("meta").innerHTML = M.map(([k,v]) => `<span><b>${k}</b>　${v}</span>`).join("");
+
+  ["n1","h2a","sub1","n2","h2b","sub2","n3","h2c","sub3","n4","h2d","sub4","h3a","h3b","h3c","h3d","h3e","h3f"].forEach(id=>{
+    const el = document.getElementById(id);
+    if(!el) return;
+    const key = id === "n1" ? "n1" : id;
+    if(C[key]) el.textContent = pick(C[key]);
+  });
+  document.getElementById("q1").innerHTML = pick(C.q1) + `<small>— 實測者原話</small>`;
+  document.getElementById("p1").innerHTML = pick(C.p1);
+  document.getElementById("p2").innerHTML = pick(C.p2);
+  document.getElementById("p3").textContent = pick(C.p3);
+  document.getElementById("p4").textContent = pick(C.p4);
+  document.getElementById("p5").innerHTML = pick(C.p5);
+  document.getElementById("p6").textContent = pick(C.p6);
+  document.getElementById("p7").innerHTML = pick(C.p7);
+  document.getElementById("p8").textContent = pick(C.p8);
+  document.getElementById("note1").innerHTML = pick(C.note1);
+  document.getElementById("note2").innerHTML = pick(C.note2);
+  document.getElementById("foot").textContent = pick(C.foot);
+
+  // table
+  const rows = L ? C.rowsS : C.rows, th = L ? C.thS : C.th;
+  document.getElementById("tbl").innerHTML =
+    `<thead><tr>${th.map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>` +
+    rows.map(r=>`<tr><td>${r[0]}</td><td class="${r[1]==="可錄音"||r[1]==="可录音"?"yes":"no"}">${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join("") +
+    `</tbody>`;
+
+  // mechanism
+  const tags = L ? ["01","02","03","04"] : ["01","02","03","04"];
+  const LAY = L ? C.layersS : C.layers;
+  document.getElementById("stack").innerHTML = LAY.map((l,i)=>
+    `<div class="layer"><div class="tag">${tags[i]}</div><div><h4>${l[0]}　<span style="color:var(--tx3);font-weight:500;font-size:13px">${l[1]}</span></h4><p>${l[2]}</p></div></div>`
+  ).join('<div class="arrowdown">↓</div>');
+
+  // timeline
+  const TL = L ? C.tlS : C.tl;
+  document.getElementById("tl").innerHTML = TL.map(([t,d,bad])=>
+    `<div class="ev ${bad?'bad':''}"><div class="t">${t}</div><div class="d">${d}</div></div>`).join("");
+
+  // checklists
+  document.getElementById("ck1").innerHTML = (L?C.ck1S:C.ck1).map((t,i)=>`<li><span class="n">${i+1}</span><span>${t}</span></li>`).join("");
+  document.getElementById("ck2").innerHTML = (L?C.ck2S:C.ck2).map((t,i)=>`<li><span class="n">${i+1}</span><span>${t}</span></li>`).join("");
+
+  // feedback
+  const FB = L ? C.fbS : C.fb;
+  document.getElementById("fb").innerHTML = FB.map(([p,h,d])=>
+    `<div class="item"><div class="h"><span>${p}</span>${h}</div><p>${d}</p></div>`).join("");
+
+  // sources
+  document.getElementById("src").innerHTML = `<strong>${pick(C.srcTitle)}</strong><br>` +
+    C.sources.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join("<br>");
+}
+
+/* checklist simplified variants */
+C.ck1S = [
+  "开盖或戴上耳机，让它在线（不要等电话响了才动作）。",
+  "打开飞书 → 智慧设备，确认这副耳机显示「已连接」。这一步是唯一可信的判定点。",
+  "Mac 在旁边就先关掉 Mac 的蓝牙，或把耳机从 Mac 端断开，避免路由被抢。",
+  "通话中双击耳机外侧，<strong>听到「开始录音」才算成功</strong>；没听到就是没录。",
+  "录完再双击结束，或等通话结束自动停止。"
+];
+C.ck2S = [
+  "先别急着双击。等 3–5 秒让路由稳定，再回飞书看智慧设备状态。",
+  "状态显示未连接 → 最可靠的做法是结束通话、把耳机就位后回拨。",
+  "不能回拨 → 直接用手机端录音（飞书内建录音或系统录音），接受质量差一点。",
+  "通话中才戴上耳机 → 先戴好、等语音稳定、再试双击一次；仍失败就不要再重试，改用上一步。"
+];
+
+function toggleLang(){ L = L ? 0 : 1; render(); }
+render();
+</script>
+</body>
+</html>
